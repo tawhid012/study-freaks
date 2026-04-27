@@ -1,0 +1,559 @@
+<html lang="en" class="scroll-smooth"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFreaks - Smart Learning for Serious Students | Coaching in Hailakandi</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="StudyFreaks offers premium online & offline coaching for Classes IX–XII (CBSE & ASSEB), JNVST, and Spoken English in Hailakandi, Assam. Smart learning for serious students.">
+    <meta name="keywords" content="StudyFreaks, Coaching Hailakandi, CBSE Tuition, ASSEB Coaching, Class 9-12 Tuition, JNVST Preparation, Spoken English Assam, School Tuition Hailakandi">
+    <meta name="author" content="StudyFreaks">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://studyfreaks.in/">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://studyfreaks.in/">
+    <meta property="og:title" content="StudyFreaks - Smart Learning for Serious Students">
+    <meta property="og:description" content="Join the best coaching institute in Hailakandi for Classes IX-XII. Expert faculty, small batches, and exam-oriented teaching.">
+    <meta property="og:image" content="https://studyfreaks.in/1-1.jpeg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://studyfreaks.in/">
+    <meta property="twitter:title" content="StudyFreaks - Smart Learning for Serious Students">
+    <meta property="twitter:description" content="Premium coaching for Classes IX-XII, JNVST, and Spoken English in Hailakandi, Assam.">
+    <meta property="twitter:image" content="https://studyfreaks.in/1-1.jpeg">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "StudyFreaks",
+      "image": "https://studyfreaks.in/1-1.jpeg",
+      "@id": "",
+      "url": "https://studyfreaks.in/",
+      "telephone": "+919365134030",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Hailakandi",
+        "addressLocality": "Hailakandi",
+        "addressRegion": "Assam",
+        "postalCode": "788151",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 24.6833,
+        "longitude": 92.5667
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "opens": "09:00",
+        "closes": "18:00"
+      }
+    }
+    </script>
+
+    <!-- Fonts: Inter (Clean, Modern, Vercel-like) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Iconify (Lucide Icons) -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+</head>
+<body class="bg-white text-slate-600 selection:bg-yellow-200 selection:text-slate-900">
+
+    <!-- Scholarship Notification Banner (Google Ads Style) -->
+    <div id="scholarshipBanner" class="fixed inset-0 z-40 hidden" style="backdrop-filter: blur(3px); background: rgba(0, 0, 0, 0.3);">
+        <div class="absolute inset-0 hidden" id="bannerBackdrop"></div>
+        
+        <!-- Ad Container -->
+        <div class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 md:w-full md:max-w-96 md:mx-4 bg-white rounded-xl shadow-2xl overflow-hidden transition-all duration-300 hover:shadow-xl z-50 max-h-[80vh]" id="adContainer">
+            <!-- Close Button (Top Right) -->
+            <button onclick="closeScholarshipBanner()" class="absolute top-3 right-3 z-10 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-full w-8 h-8 flex items-center justify-center transition-all" title="Close ad">
+                <iconify-icon icon="lucide:x" width="20" stroke-width="2.5"></iconify-icon>
+            </button>
+
+            <!-- Ad Label (Top Left) -->
+            <div class="absolute top-3 left-3 text-xs font-semibold text-gray-500 bg-white px-2 py-1 rounded">
+                Ad
+            </div>
+
+            <!-- Banner Image (Top) -->
+            <div class="relative w-full bg-gradient-to-r from-blue-900 to-blue-700 flex items-center justify-center min-h-40 md:min-h-48">
+                <img id="dynamicBannerImage" src="banner.jpeg" alt="Scholarship Test" class="h-40 md:h-48 object-contain">
+            </div>
+
+            <!-- Content Section -->
+            <div class="p-4 md:p-5 bg-white">
+                <!-- Headline -->
+                <h3 id="dynamicBannerTitle" class="text-base md:text-lg font-bold text-blue-900 mb-2 line-clamp-2">Scholarship Test 2026</h3>
+                
+                <!-- Description -->
+                <p id="dynamicBannerDesc" class="text-gray-700 text-xs md:text-sm mb-3 md:mb-4 leading-snug line-clamp-2">
+                    Limited seats available for our scholarship test. Apply now and showcase your potential!
+                </p>
+
+                <!-- CTA Button -->
+                <a id="dynamicBannerLink" href="https://forms.gle/MbaRxTYAbvwxo2D97" target="_blank" class="w-full py-2 md:py-2.5 bg-blue-900 hover:bg-blue-800 text-white text-xs md:text-sm font-bold rounded-lg transition-all hover:shadow-lg flex items-center justify-center gap-2 mb-2 md:mb-3">
+                    <iconify-icon icon="lucide:award" width="16" class="md:w-18"></iconify-icon>
+                    <span id="dynamicBannerCtaText">Register Now</span>
+                </a>
+
+                <!-- Skip Button -->
+                <button onclick="closeScholarshipBanner()" class="w-full py-1.5 md:py-2 text-gray-600 hover:text-gray-900 text-xs md:text-sm font-medium transition-colors hover:bg-gray-50 rounded-lg">
+                    Skip
+                </button>
+            </div>
+
+            <!-- Footer Info -->
+            <div class="px-4 md:px-5 py-2 md:py-3 bg-gray-50 border-t border-gray-200">
+                <p class="text-xs text-gray-500 flex items-center gap-1">
+                    <iconify-icon icon="lucide:info" width="12" class="md:w-14"></iconify-icon>
+                    <span id="dynamicBannerFooter">By Enlight Coaching Centre</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="fixed top-0 w-full z-50 backdrop-blur-md bg-white/80 border-b border-slate-200/60">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <!-- LOGO PLACEHOLDER: Replace src with your logo URL -->
+                <img src="1-1.jpeg" alt="StudyFreaks Logo" class="w-8 h-8 rounded-lg object-cover bg-slate-100">
+                <span class="text-lg font-semibold tracking-tight text-slate-900 group-hover:opacity-80 transition-opacity">StudyFreaks</span>
+            </a>
+            
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-500">
+                <a href="courses.html" class="hover:text-slate-900 transition-colors">Courses</a>
+                <a href="#subjects" class="hover:text-slate-900 transition-colors">Subjects</a>
+                <a href="notes.html" class="hover:text-slate-900 transition-colors">Buy Notes</a>
+                <a href="#why-us" class="hover:text-slate-900 transition-colors">Why Us</a>
+            </nav>
+
+            <a href="https://wa.me/919365134030" target="_blank" class="hidden md:flex items-center gap-2 text-sm font-medium text-slate-900 bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-full transition-colors border border-slate-200">
+                <iconify-icon icon="lucide:message-circle" width="16" stroke-width="1.5"></iconify-icon>
+                <span>WhatsApp</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="pt-16">
+        <!-- Hero Section -->
+        <section class="relative pt-20 pb-32 overflow-hidden bg-grid">
+            <div class="absolute inset-0 bg-gradient-to-b from-white via-transparent to-white"></div>
+            
+            <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+                <div class="reveal inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-100 border border-yellow-200 text-yellow-800 text-xs font-medium mb-8">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-yellow-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-yellow-500"></span>
+                    </span>
+                    Admissions Open for 2025-26
+                </div>
+
+                <h1 class="reveal delay-100 text-5xl md:text-7xl font-semibold tracking-tight text-slate-900 mb-6 leading-[1.1]">
+                    Smart Learning for <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Serious Students</span>
+                </h1>
+                
+                <p class="reveal delay-200 text-lg md:text-xl text-slate-500 max-w-2xl mx-auto mb-10 leading-relaxed">
+                    Premium Online &amp; Offline Coaching for Classes IX–XII (CBSE &amp; ASSEB). Experience education that focuses on clarity, concepts, and results.
+                </p>
+
+                <div class="reveal delay-300 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="courses.html" target="_blank" class="w-full sm:w-auto px-8 py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-medium rounded-lg transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                        Register for Course
+                        <iconify-icon icon="lucide:arrow-right" width="18" stroke-width="1.5"></iconify-icon>
+                    </a>
+                    <a href="https://wa.me/919365134030" class="w-full sm:w-auto px-8 py-3.5 bg-white text-slate-900 border border-slate-200 font-medium rounded-lg hover:bg-slate-50 transition-colors flex items-center justify-center gap-2">
+                        <iconify-icon icon="lucide:phone" width="18" stroke-width="1.5"></iconify-icon>
+                        Contact on WhatsApp
+                    </a>
+                    <a href="notes.html" class="w-full sm:w-auto px-8 py-3.5 bg-white text-slate-900 border border-slate-200 font-medium rounded-lg hover:bg-slate-50 transition-colors flex items-center justify-center gap-2">
+                        <iconify-icon icon="lucide:sticky-note" width="18" stroke-width="1.5"></iconify-icon>
+                        Get Notes
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section id="courses" class="py-24 bg-slate-50/50 border-y border-slate-200">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="mb-16 text-center reveal">
+                    <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 mb-4">Core Programs</h2>
+                    <p class="text-slate-500">Comprehensive curriculum covering both CBSE and ASSEB boards.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Class IX -->
+                    <article class="reveal group bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all hover:-translate-y-1">
+                        <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center mb-4">
+                            <span class="font-bold text-lg">IX</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-slate-900 mb-2">Class IX</h3>
+                        <p class="text-sm text-slate-500 mb-4">Foundation building for board exams. Maths, Science, English.</p>
+                        <div class="flex items-center gap-2 text-xs font-medium text-slate-400 mb-6">
+                            <span class="bg-slate-100 px-2 py-1 rounded">Online</span>
+                            <span class="bg-slate-100 px-2 py-1 rounded">Offline</span>
+                        </div>
+                        <a href="#register" class="text-sm font-medium text-blue-600 group-hover:text-blue-700 flex items-center gap-1">
+                            Enquire Now <iconify-icon icon="lucide:chevron-right" width="16" stroke-width="1.5"></iconify-icon>
+                        </a>
+                    </article>
+
+                    <!-- Class X -->
+                    <article class="reveal delay-100 group bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all hover:-translate-y-1">
+                        <div class="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-lg flex items-center justify-center mb-4">
+                            <span class="font-bold text-lg">X</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-slate-900 mb-2">Class X</h3>
+                        <p class="text-sm text-slate-500 mb-4">Intensive board preparation with regular mock tests.</p>
+                        <div class="flex items-center gap-2 text-xs font-medium text-slate-400 mb-6">
+                            <span class="bg-slate-100 px-2 py-1 rounded">Online</span>
+                            <span class="bg-slate-100 px-2 py-1 rounded">Offline</span>
+                        </div>
+                        <a href="#register" class="text-sm font-medium text-blue-600 group-hover:text-blue-700 flex items-center gap-1">
+                            Enquire Now <iconify-icon icon="lucide:chevron-right" width="16" stroke-width="1.5"></iconify-icon>
+                        </a>
+                    </article>
+
+                    <!-- Class XI -->
+                    <article class="reveal delay-200 group bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all hover:-translate-y-1">
+                        <div class="w-10 h-10 bg-purple-50 text-purple-600 rounded-lg flex items-center justify-center mb-4">
+                            <span class="font-bold text-lg">XI</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-slate-900 mb-2">Class XI</h3>
+                        <p class="text-sm text-slate-500 mb-4">Concept clarity for Science and Arts streams.</p>
+                        <div class="flex items-center gap-2 text-xs font-medium text-slate-400 mb-6">
+                            <span class="bg-slate-100 px-2 py-1 rounded">Online</span>
+                            <span class="bg-slate-100 px-2 py-1 rounded">Offline</span>
+                        </div>
+                        <a href="#register" class="text-sm font-medium text-blue-600 group-hover:text-blue-700 flex items-center gap-1">
+                            Enquire Now <iconify-icon icon="lucide:chevron-right" width="16" stroke-width="1.5"></iconify-icon>
+                        </a>
+                    </article>
+
+                    <!-- Class XII -->
+                    <article class="reveal delay-300 group bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all hover:-translate-y-1">
+                        <div class="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-lg flex items-center justify-center mb-4">
+                            <span class="font-bold text-lg">XII</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-slate-900 mb-2">Class XII</h3>
+                        <p class="text-sm text-slate-500 mb-4">Final board prep and entrance exam orientation.</p>
+                        <div class="flex items-center gap-2 text-xs font-medium text-slate-400 mb-6">
+                            <span class="bg-slate-100 px-2 py-1 rounded">Online</span>
+                            <span class="bg-slate-100 px-2 py-1 rounded">Offline</span>
+                        </div>
+                        <a href="#register" class="text-sm font-medium text-blue-600 group-hover:text-blue-700 flex items-center gap-1">
+                            Enquire Now <iconify-icon icon="lucide:chevron-right" width="16" stroke-width="1.5"></iconify-icon>
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subjects & Special Batches -->
+        <section id="subjects" class="py-24">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24">
+                    
+                    <!-- Subjects List -->
+                    <div class="reveal">
+                        <h2 class="text-2xl font-semibold tracking-tight text-slate-900 mb-8 flex items-center gap-2">
+                            <iconify-icon icon="lucide:book-open" class="text-blue-600"></iconify-icon>
+                            Subjects Offered
+                        </h2>
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-3 p-4 rounded-lg bg-slate-50 border border-slate-100">
+                                <iconify-icon icon="lucide:languages" class="text-slate-400" width="20"></iconify-icon>
+                                <span class="text-slate-700 font-medium">English &amp; Alt. English</span>
+                            </li>
+                            <li class="flex items-center gap-3 p-4 rounded-lg bg-slate-50 border border-slate-100">
+                                <iconify-icon icon="lucide:calculator" class="text-slate-400" width="20"></iconify-icon>
+                                <span class="text-slate-700 font-medium">Mathematics</span>
+                            </li>
+                            <li class="flex items-center gap-3 p-4 rounded-lg bg-slate-50 border border-slate-100">
+                                <iconify-icon icon="lucide:flask-conical" class="text-slate-400" width="20"></iconify-icon>
+                                <span class="text-slate-700 font-medium">Science (Physics, Chem, Bio)</span>
+                            </li>
+                            <li class="flex items-center gap-3 p-4 rounded-lg bg-slate-50 border border-slate-100">
+                                <iconify-icon icon="lucide:globe" class="text-slate-400" width="20"></iconify-icon>
+                                <span class="text-slate-700 font-medium">Social Science &amp; Pol. Science</span>
+                            </li>
+                            <li class="flex items-center gap-3 p-4 rounded-lg bg-slate-50 border border-slate-100">
+                                <iconify-icon icon="lucide:laptop" class="text-slate-400" width="20"></iconify-icon>
+                                <span class="text-slate-700 font-medium">Information Technology (IT)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Special Batches -->
+                    <div class="reveal delay-200">
+                        <h2 class="text-2xl font-semibold tracking-tight text-slate-900 mb-8 flex items-center gap-2">
+                            <iconify-icon icon="lucide:sparkles" class="text-yellow-500"></iconify-icon>
+                            Special Batches
+                        </h2>
+                        <div class="space-y-4">
+                            <div class="p-5 rounded-xl border border-slate-200 bg-white shadow-sm flex items-start gap-4 hover:border-blue-200 transition-colors">
+                                <div class="mt-1 bg-blue-100 text-blue-700 p-2 rounded-lg">
+                                    <iconify-icon icon="lucide:graduation-cap" width="20"></iconify-icon>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-900">JNVST Preparation</h4>
+                                    <p class="text-sm text-slate-500 mt-1">Specialized coaching for Navodaya Vidyalaya Admission Test.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="p-5 rounded-xl border border-slate-200 bg-white shadow-sm flex items-start gap-4 hover:border-green-200 transition-colors">
+                                <div class="mt-1 bg-green-100 text-green-700 p-2 rounded-lg">
+                                    <iconify-icon icon="lucide:mic" width="20"></iconify-icon>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-900">Spoken English</h4>
+                                    <p class="text-sm text-slate-500 mt-1">Boost confidence and fluency with practical communication sessions.</p>
+                                </div>
+                            </div>
+
+                            <div class="p-5 rounded-xl border border-slate-200 bg-white shadow-sm flex items-start gap-4 hover:border-orange-200 transition-colors">
+                                <div class="mt-1 bg-orange-100 text-orange-700 p-2 rounded-lg">
+                                    <iconify-icon icon="lucide:briefcase" width="20"></iconify-icon>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-900">Govt Exam Prep &amp; Grammar</h4>
+                                    <p class="text-sm text-slate-500 mt-1">Deep insights into English grammar for competitive exams.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section id="why-us" class="py-24 bg-slate-900 text-white">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div class="reveal md:col-span-4 text-center mb-8">
+                        <h2 class="text-3xl font-semibold tracking-tight">Why StudyFreaks?</h2>
+                    </div>
+
+                    <div class="reveal p-6 bg-slate-800/50 rounded-2xl border border-slate-700">
+                        <iconify-icon icon="lucide:user-check" width="32" class="text-blue-400 mb-4"></iconify-icon>
+                        <h3 class="text-lg font-medium mb-2">Experienced Faculty</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">Teachers who understand student psychology and exam patterns effectively.</p>
+                    </div>
+
+                    <div class="reveal delay-100 p-6 bg-slate-800/50 rounded-2xl border border-slate-700">
+                        <iconify-icon icon="lucide:target" width="32" class="text-red-400 mb-4"></iconify-icon>
+                        <h3 class="text-lg font-medium mb-2">Exam Oriented</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">Curriculum designed specifically to maximize marks in board exams.</p>
+                    </div>
+
+                    <div class="reveal delay-200 p-6 bg-slate-800/50 rounded-2xl border border-slate-700">
+                        <iconify-icon icon="lucide:users" width="32" class="text-yellow-400 mb-4"></iconify-icon>
+                        <h3 class="text-lg font-medium mb-2">Small Batches</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">Limited seats per batch to ensure quality interaction and focus.</p>
+                    </div>
+
+                    <div class="reveal delay-300 p-6 bg-slate-800/50 rounded-2xl border border-slate-700">
+                        <iconify-icon icon="lucide:heart-handshake" width="32" class="text-emerald-400 mb-4"></iconify-icon>
+                        <h3 class="text-lg font-medium mb-2">Personal Attention</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">1-on-1 doubt clearing sessions and performance tracking.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration CTA -->
+        <section id="register" class="py-32 relative overflow-hidden">
+            <div class="absolute inset-0 bg-blue-50 -z-10"></div>
+            <!-- Decorative circles -->
+            <div class="absolute top-0 left-0 w-64 h-64 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>
+            <div class="absolute top-0 right-0 w-64 h-64 bg-yellow-100 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000"></div>
+
+            <div class="max-w-3xl mx-auto px-6 text-center reveal">
+                <h2 class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-6">Ready to start learning?</h2>
+                <p class="text-lg text-slate-600 mb-10">Register your interest today. Fill out the form below and our team will contact you personally with batch details and fee structure.</p>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="courses.html" target="_blank" class="w-full sm:w-auto px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white text-lg font-medium rounded-lg shadow-lg hover:shadow-blue-500/25 transition-all hover:-translate-y-1">
+                        Open Registration Form
+                    </a>
+                    <a href="tel:+919365134030" class="w-full sm:w-auto px-8 py-4 bg-white border border-slate-300 hover:border-slate-400 text-slate-700 text-lg font-medium rounded-lg transition-all hover:bg-slate-50">
+                        Call +91 93651 34030
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 pt-16 pb-8">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                
+                <!-- Brand -->
+                <div class="col-span-1">
+                    <div class="flex items-center gap-3 mb-4">
+                        <!-- LOGO PLACEHOLDER -->
+                        <img src="1-1.jpeg" alt="StudyFreaks Logo" class="w-8 h-8 rounded-lg object-cover bg-slate-100">
+                        <span class="text-lg font-bold tracking-tight text-slate-900">StudyFreaks</span>
+                    </div>
+                    <p class="text-slate-500 text-sm mb-4">Empowering students in Hailakandi and beyond with quality education and guidance.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-slate-400 hover:text-blue-600 transition-colors"><iconify-icon icon="lucide:facebook" width="20"></iconify-icon></a>
+                        <a href="#" class="text-slate-400 hover:text-pink-600 transition-colors"><iconify-icon icon="lucide:instagram" width="20"></iconify-icon></a>
+                        <a href="https://wa.me/919365134030" class="text-slate-400 hover:text-green-600 transition-colors"><iconify-icon icon="lucide:message-circle" width="20"></iconify-icon></a>
+                    </div>
+                </div>
+
+                <!-- Contact -->
+                <div class="col-span-1">
+                    <h4 class="font-semibold text-slate-900 mb-4">Contact Us</h4>
+                    <ul class="space-y-3 text-sm text-slate-500">
+                        <li class="flex items-start gap-3">
+                            <iconify-icon icon="lucide:map-pin" class="mt-0.5 text-slate-400"></iconify-icon>
+                            <span>Hailakandi, Assam, India</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <iconify-icon icon="lucide:phone" class="text-slate-400"></iconify-icon>
+                            <a href="tel:+919365134030" class="hover:text-slate-900 transition-colors">+91 93651 34030</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <iconify-icon icon="lucide:mail" class="text-slate-400"></iconify-icon>
+                            <a href="mailto:studyfreaks2023@gmail.com" class="hover:text-slate-900 transition-colors">studyfreaks2023@gmail.com</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Links -->
+                <div class="col-span-1">
+                    <h4 class="font-semibold text-slate-900 mb-4">Courses</h4>
+                    <ul class="space-y-2 text-sm text-slate-500">
+                        <li><a href="#" class="hover:text-slate-900 transition-colors">Class IX &amp; X Foundation</a></li>
+                        <li><a href="#" class="hover:text-slate-900 transition-colors">Class XI &amp; XII Science/Arts</a></li>
+                        <li><a href="#" class="hover:text-slate-900 transition-colors">JNVST Coaching</a></li>
+                        <li><a href="#" class="hover:text-slate-900 transition-colors">English Speaking Course</a></li>
+                    </ul>
+                    <h4 class="font-semibold text-slate-900 mb-4"><a href="notes.html" class="hover:text-slate-900 transition-colors">Notes</a></h4>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-100 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+                <p>© 2024 StudyFreaks. All rights reserved.</p>
+                <p>Powered By Limux Agency</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-slate-600">Privacy Policy</a>
+                    <a href="#" class="hover:text-slate-600">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactions -->
+    <script>
+        // Intersection Observer for Scroll Animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const revealElements = document.querySelectorAll('.reveal');
+            revealElements.forEach(el => observer.observe(el));
+        });
+        // Scholarship Banner Functions
+        async function checkBanner() {
+            try {
+                const { data, error } = await supabaseClient
+                    .from('homepage_banner')
+                    .select('*')
+                    .eq('id', 1)
+                    .single();
+
+                if (error) throw error;
+
+                if (data && data.is_active) {
+                    // Populate data
+                    document.getElementById('dynamicBannerTitle').innerText = data.title;
+                    document.getElementById('dynamicBannerDesc').innerText = data.description;
+                    document.getElementById('dynamicBannerImage').src = data.image_url;
+                    document.getElementById('dynamicBannerLink').href = data.cta_link;
+                    document.getElementById('dynamicBannerCtaText').innerText = data.cta_text;
+                    document.getElementById('dynamicBannerFooter').innerText = data.footer_text;
+
+                    // Show banner after delay
+                    setTimeout(function() {
+                        openScholarshipBanner();
+                    }, 2000);
+                }
+            } catch (err) {
+                console.error('Error fetching banner:', err);
+            }
+        }
+
+        function openScholarshipBanner() {
+            const banner = document.getElementById('scholarshipBanner');
+            if (banner) {
+                banner.classList.remove('hidden');
+                banner.classList.add('flex');
+                // Store that banner was shown
+                sessionStorage.setItem('scholarshipBannerShown', 'true');
+            }
+        }
+
+        function closeScholarshipBanner() {
+            const banner = document.getElementById('scholarshipBanner');
+            if (banner) {
+                banner.classList.add('hidden');
+                banner.classList.remove('flex');
+            }
+        }
+
+        // Check and show banner on page load
+        window.addEventListener('load', checkBanner);
+        // Fallback if load already fired
+        if (document.readyState === 'complete') {
+            checkBanner();
+        }
+
+        // Allow closing banner with ESC key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeScholarshipBanner();
+            }
+        });
+    </script>
+
+</body></html>
